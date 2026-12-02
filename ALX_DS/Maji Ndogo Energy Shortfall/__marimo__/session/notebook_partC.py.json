@@ -1,0 +1,448 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='Hbol-0' random-id='9f1fbd8a-c699-b287-1f70-104046e63904'><marimo-anywidget data-initial-value='{&quot;model_id&quot;:&quot;42e46e4449c54e69825efbaf229971ed&quot;}' data-label='null' data-model-id='&quot;42e46e4449c54e69825efbaf229971ed&quot;'></marimo-anywidget></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "85380f4ca6e7a6f4a3e060fa42baa412",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><div align=\"center\" style=\" font-size: 80%; text-align: center; margin: 0 auto\">\n<img src=\"https://raw.githubusercontent.com/Explore-AI/Pictures/refs/heads/master/Python-Notebook-Banners/Code_challenge.png\"  style=\"display: block; margin-left: auto; margin-right: auto;\";/>\n</div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "ede81305842f1b4e0ec3d783abd39efa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"maji-ndogo-energy-shortfall-regression-predict\">Maji Ndogo Energy Shortfall \u2014 Regression Predict</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "b5c35eebe9bd11bffd22b1abd8823ef5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The diagnostic groundwork is complete; now it\u2019s time to deploy. Having isolated the overlapping weather signals that bloated your baseline, the Maji Ndogo Department of Energy needs a regularized model ready for production. In this project, you build a complete end-to-end regression pipeline using scikit-learn. You will prune noisy variables using correlation thresholding, neutralize scaling bias via <code>StandardScaler</code>, and implement Ridge and LASSO regularization to penalize unstable coefficients. Finally, you will serialize your architecture using <code>pickle</code> to deliver a persistent, automated forecasting tool. It is the exact optimization workflow that transitions a machine learning project from an exploratory notebook into a deployed enterprise solution.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "84ef88ea836553f4726a6d29aa8a4bdc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>This challenge is not graded.</strong> It is here to build your footing before the graded work begins.</span>\n<h3 id=\"instructions\">Instructions</h3>\n<ul>\n<li>Do not add or remove cells in this notebook.</li>\n<li>Answer the questions according to the specifications provided.</li>\n<li>Use the provided <strong>Expected output</strong> blocks and test cells to verify your work before continuing.</li>\n<li>Use the tools introduced in this course: pandas, NumPy, scikit-learn, statsmodels, and Matplotlib \u2014 for simple and multiple linear regression, model evaluation (R\u00b2, MAE, MSE, RMSE), regularisation, and model persistence.</li>\n<li>The use of StackOverflow, Google, Generative AI tools, and any other online resources is permitted. Use AI to help you understand \u2014 not to shortcut the thinking. <a href=\"https://drive.google.com/file/d/1atFOPUQRLz5slb4Q1ASXh8QQfKyXVqrw/preview\" rel=\"noopener noreferrer\" target=\"_blank\">Read the honor code here</a>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "e85018d455b6dffcf2c49566be7aed7a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Three modules ago you proved that linear relationships exist between Maji Ndogo's weather patterns and its energy shortfall. Two modules ago you demonstrated that naively adding more predictors \u2014 five provincial temperatures \u2014 barely improved the model, because multicollinearity was eating the signal. This module, you fix that.</span>\n<span class=\"paragraph\">The Maji Ndogo Department of Energy has given a clear mandate: build a model they can deploy. That means one that is accurate enough to plan infrastructure investments, robust enough to run on data it has never seen, and persistent enough to run again next month without retraining.</span>\n<span class=\"paragraph\">You are completing the full production pipeline:</span>\n<table>\n<thead>\n<tr>\n<th>Step</th>\n<th>Technique</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Feature pruning</td>\n<td>Correlation thresholding</td>\n<td>Eliminate low-signal, high-noise predictors</td>\n</tr>\n<tr>\n<td>Preprocessing</td>\n<td>StandardScaler</td>\n<td>Put features on equal footing before penalization</td>\n</tr>\n<tr>\n<td>Regularization</td>\n<td>Ridge (L2)</td>\n<td>Shrink unstable multicollinear coefficients</td>\n</tr>\n<tr>\n<td>Regularization</td>\n<td>LASSO (L1)</td>\n<td>Zero out the least useful features entirely</td>\n</tr>\n<tr>\n<td>Persistence</td>\n<td>pickle</td>\n<td>Save the trained model for deployment</td>\n</tr>\n<tr>\n<td>Submission</td>\n<td>predict on test set</td>\n<td>Deliver predictions to the Department</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">The dataset comes from five Maji Ndogo provinces \u2014 Sokoto, Kilimani, Hawassa, Amanzi, and Akatsi \u2014 recording temperature, humidity, wind speed, pressure, and other weather variables every 3 hours. Your target is <code>energy_shortfall_3h</code>: the gap between fossil-fuel and renewable energy generation during each 3-hour window on the national grid.</span>\n<span class=\"paragraph\">Your RMSE submission will appear on the leaderboard. Every unit of improvement represents a real reduction in the Department's forecasting error. Build it well.</span>\n<blockquote>\n<span class=\"paragraph\"><strong>AI assist:</strong> Use AI actively this module. Good prompts: <em>\"Explain the difference between Ridge and LASSO regularization in terms of what happens to small coefficients.\"</em> <em>\"What is data leakage, and why must I never refit a StandardScaler on test data?\"</em></span>\n</blockquote>\n<h3 id=\"evaluation-metric\">Evaluation Metric</h3>\n<span class=\"paragraph\"><strong>Root Mean Square Error (RMSE)</strong> \u2014 lower is better. Every reduction in RMSE represents a real improvement in the Department's ability to plan energy infrastructure across Maji Ndogo's five provinces.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "bc6322fdfa92bf4dbdd0dac6c02d00bb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"data-preparation\">Data Preparation</h2>\n<span class=\"paragraph\">Two columns require preprocessing before any modeling:</span>\n<ul>\n<li><code>Hawassa_wind_deg</code>: Wind direction encoded as string levels (<code>level_1</code> through <code>level_10</code>) \u2014 extract the numeric value.</li>\n<li><code>Kilimani_pressure</code>: Atmospheric pressure encoded as strings (<code>kp1</code> through <code>kp25</code>) \u2014 extract the numeric value.</li>\n<li><code>Hawassa_pressure</code>: Contains missing values (sensor outages at the Hawassa weather station) \u2014 impute with the column median (we cannot drop test rows).</li>\n</ul>\n<span class=\"paragraph\">The <code>prepare_data</code> helper below handles all three. Run this cell before attempting any challenge.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "bfd106aa5a55f75b6281e52f506588cb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Train shape: (8763, 57)\nTest shape:  (2920, 56)\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "ba4ccaba3c6744c6b80343b4ce2e68d3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-1-variable-selection-using-correlation\">Challenge 1: Variable Selection Using Correlation</h2>\n<span class=\"paragraph\">In Module 2 we found that five provincial temperature columns inflate VIF into the thousands because they measure the same underlying national weather pattern. Rather than feeding all 56 features into a regularized model blindly, we'll prune first: keep only the features that have a meaningful linear relationship with the target.</span>\n<span class=\"paragraph\">Features with low correlation to <code>energy_shortfall_3h</code> add noise without improving predictions \u2014 and they slow down every model evaluation unnecessarily.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>select_features_by_correlation</code> that:</span>\n<ul>\n<li>Takes a DataFrame and a correlation threshold as input.</li>\n<li>Computes the absolute Pearson correlation of every numeric feature with <code>energy_shortfall_3h</code>.</li>\n<li>Prints the number of selected features.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "ddb06f6584d638fdf77ebc3045b39bee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "cd3a0b885b8fadcaf45f9698ecd2f892",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Number of selected features: 22\nSelected features: ['Sokoto_temp', 'Sokoto_temp_min', 'Sokoto_temp_max', 'Sokoto_wind_speed', 'Sokoto_pressure', 'Kilimani_temp', 'Kilimani_temp_min', 'Kilimani_temp_max', 'Kilimani_pressure', 'Hawassa_temp', 'Hawassa_temp_min', 'Hawassa_temp_max', 'Hawassa_wind_speed', 'Hawassa_pressure', 'Amanzi_temp', 'Amanzi_temp_min', 'Amanzi_temp_max', 'Amanzi_pressure', 'Akatsi_temp', 'Akatsi_temp_min', 'Akatsi_temp_max', 'Akatsi_pressure']\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "c1e88529568812295db1ff3e393e19fb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">We've reduced from 56 raw features to 22. The selected features are dominated by temperature and pressure across all five provinces \u2014 the variables most associated with heating/cooling demand and grid stability. <code>Sokoto_wind_speed</code> and <code>Hawassa_wind_speed</code> also pass the threshold, reflecting wind energy's contribution to the shortfall. Humidity and cloud cover fall just short of the 0.15 threshold this round. Every feature we trim is one fewer parameter the model has to estimate \u2014 and one fewer source of overfitting.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "4beb9e691336e762b898eea3c2aaecef",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-2-data-scaling-and-ridge-regression\">Challenge 2: Data Scaling and Ridge Regression</h2>\n<span class=\"paragraph\">The 22 selected features live on very different scales: temperatures in Kelvin (~285\u2013305), wind speed in m/s (0\u201310), pressure in hPa (~995\u20131030). When regularization penalizes large coefficients, features on bigger scales get penalized more heavily \u2014 not because they matter less, but simply because their units are larger. <strong>StandardScaler</strong> removes this bias by transforming each feature to zero mean and unit variance.</span>\n<span class=\"paragraph\"><strong>Ridge regression</strong> (L2 regularization) then applies a penalty proportional to the <em>square</em> of each coefficient, shrinking large and unstable coefficients toward zero without eliminating any feature entirely. This directly addresses the multicollinearity we measured in Module 2.</span>\n<span class=\"paragraph\"><strong>Critical rule:</strong> The scaler must be <strong>fit on training data only</strong>, then applied (not refit) to the test data. Fitting on test data would leak future information into the model.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>fit_ridge_model</code> that:</span>\n<ul>\n<li>Takes the training DataFrame, the list of selected features, and a regularization parameter <code>alpha</code> (default <code>1.0</code>).</li>\n<li>Splits the data 80-20 with <code>random_state=42</code>.</li>\n<li>Scales features using <code>StandardScaler</code> \u2014 fit on training, transform both.</li>\n<li>Fits a <code>Ridge</code> model on the scaled training set.</li>\n<li>Evaluates on the scaled test set.</li>\n<li>Returns <code>(r2, rmse, scaler, model)</code> \u2014 the scaler and model are returned for use in Challenges 4 and 5.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "51a3090b06aec10193bcc2cd62c1ea31",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "f366b722314a6a5660b116391939d05c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Ridge R-squared: 0.15098925504548844\nRidge RMSE: 4581.035543368059\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "d8f025de8c1ba86a663aa960279c7c81",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Compare this RMSE (~4,581) to Module 2's temperature-only MLR (~4,804). Correlation-based selection and Ridge regularization together cut the error by roughly 220 units \u2014 a meaningful improvement. We're building a progressively better model with each technique we add. The Ridge model has lower RMSE because it penalizes the unstable coefficients that were inflating prediction variance.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "bc6161a1e165f311476d232aa2464dd6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-3-lasso-regression-and-sparsity\">Challenge 3: LASSO Regression and Sparsity</h2>\n<span class=\"paragraph\"><strong>LASSO regression</strong> (L1 regularization) takes a fundamentally different approach. Rather than <em>shrinking</em> coefficients proportionally, LASSO applies a penalty proportional to the <em>absolute value</em> of each coefficient \u2014 which has the geometric effect of forcing small coefficients all the way to exactly zero. This produces <strong>sparse models</strong>: only the most important features survive.</span>\n<span class=\"paragraph\">LASSO is therefore doing two things simultaneously: regularization <em>and</em> automatic feature selection. At high enough <code>alpha</code>, it will eliminate features we chose by correlation thresholding, revealing which of our 17 are truly doing the heavy lifting.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>fit_lasso_model</code> that:</span>\n<ul>\n<li>Takes the training DataFrame, the list of selected features, and a regularization parameter <code>alpha</code> (default <code>1.0</code>).</li>\n<li>Splits 80-20 with <code>random_state=42</code>, scales with <code>StandardScaler</code>.</li>\n<li>Fits a <code>Lasso</code> model on the scaled training set.</li>\n<li>Returns <code>(r2, rmse, n_nonzero)</code> where <code>n_nonzero</code> is the count of non-zero coefficients.</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>LASSO R-squared: 0.12728536730988127\nLASSO RMSE: 4957.636871918052\nNon-zero coefficients: 18 out of 18\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "29e49d11948a9e3d28b264dfe277a776",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "b01ed2c31ddec53076f8ef09514750f8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "LASSO R-squared: 0.1510712008958034\nLASSO RMSE: 4580.814459056792\nNon-zero coefficients: 22 out of 22\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "fb8e441c17552ea387199732530389bd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">At <code>alpha=1.0</code>, LASSO and Ridge perform almost identically \u2014 and LASSO retains all 17 features. This tells us the regularization penalty is still mild relative to the signal in the data. Increase <code>alpha</code> and LASSO will begin zeroing out coefficients one by one. In a production workflow, you would sweep <code>alpha</code> values with cross-validation and choose the setting that minimizes your target metric (RMSE here).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "506a88ac2e93f8bdcf6a94fe88bf021b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-4-model-persistence-with-pickle\">Challenge 4: Model Persistence with pickle</h2>\n<span class=\"paragraph\">We have a trained model that took seconds to fit \u2014 but in a production environment, models may take hours or days. More importantly, the Maji Ndogo Department of Energy's grid operators need to run this model at 3-hour intervals, 24 hours a day, without access to training data or a data scientist.</span>\n<span class=\"paragraph\"><strong>Model persistence</strong> solves this. Python's <code>pickle</code> module serializes any Python object \u2014 including trained scikit-learn models with all their fitted parameters \u2014 to a binary file on disk. Loading is instantaneous and produces an object that is byte-for-byte identical to the original.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>save_and_reload_model</code> that:</span>\n<ul>\n<li>Takes a fitted model object and a file path as input.</li>\n<li>Saves the model to disk using <code>pickle.dump</code> (binary write mode: <code>'wb'</code>).</li>\n<li>Reloads it from disk using <code>pickle.load</code> (binary read mode: <code>'rb'</code>).</li>\n<li>Returns the reloaded model.</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>Predictions match: True\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "7e1b113edffd4e3845a50382f47a3d36",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "b9e535ff39a6190c80e95fbe3fbbeab8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Original predictions: [4059.6762807   988.14237644 4364.12735402 3398.6760809  4363.47544387]\nReloaded predictions: [4059.6762807   988.14237644 4364.12735402 3398.6760809  4363.47544387]\nPredictions match: True\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "8ec89b6a2524d86660d6aed2320374b7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The reloaded model produces bit-for-bit identical predictions. This is exactly what we need for deployment: a pickled model can be shipped to any system with Python and scikit-learn installed, and it will make predictions without access to the original training data or code. Note that we should also pickle the <code>scaler</code> separately \u2014 any system that loads the model also needs the same scaler to preprocess incoming data.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "c65f954a8728aa31882638fa51b2c238",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-5-generating-predictions-for-submission\">Challenge 5: Generating Predictions for Submission</h2>\n<span class=\"paragraph\">The final step: applying our trained Ridge model to the unseen test set and producing the submission file for the Maji Ndogo Department of Energy's leaderboard.</span>\n<span class=\"paragraph\"><strong>Critical constraint:</strong> The test set must be preprocessed using the <strong>same scaler</strong> that was fit on the training data \u2014 never refit it on the test data. Refitting would contaminate the model with information from the test set (data leakage), invalidating your evaluation.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>generate_submission</code> that:</span>\n<ul>\n<li>Takes the raw test DataFrame (<code>df_test_raw</code>), the list of selected features, the fitted scaler, and the fitted Ridge model.</li>\n<li>Prepares the test data: encode categorical columns, impute missing values with medians.</li>\n<li>Scales the test features using the <strong>already fitted</strong> scaler (<code>.transform()</code> only \u2014 no <code>.fit_transform()</code>).</li>\n<li>Generates predictions using the Ridge model.</li>\n<li>Returns a DataFrame with columns <code>time</code> and <code>energy_shortfall_3h</code>.</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-scdoc codehilite\"><pre><span></span><code>time  energy_shortfall_3h\n0  2022-01-01 00:00:00          2085.070542\n1  2022-01-01 03:00:00          4587.629794\n2  2022-01-01 06:00:00          4963.214551\n3  2022-01-01 09:00:00          5055.798913\n4  2022-01-01 12:00:00          6843.955753\nSubmission shape: (2920, 2)\nSaved to submission.csv\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "6a880ece7a692632877dce4971a93f3a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "2eb1006945acc9dcc569eef1b070f4ce",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "                  time  energy_shortfall_3h\n0  2022-01-01 00:00:00          2085.070542\n1  2022-01-01 03:00:00          4587.629794\n2  2022-01-01 06:00:00          4963.214551\n3  2022-01-01 09:00:00          5055.798913\n4  2022-01-01 12:00:00          6843.955753\nSubmission shape: (2920, 2)\nSaved to submission.csv\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "268cc6888e046d697d61479e42e747e6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Your submission file contains one row per test observation with the predicted energy shortfall in megawatt-hours. The Department's graders will compare these predictions against the actual shortfall values using RMSE. Every unit of improvement on the leaderboard translates directly into a more accurate infrastructure planning tool for the Maji Ndogo Department of Energy.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "bce71a6d0d6b0516ef64c7c487cb4a42",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"wrapping-up\">Wrapping up</h2>\n<span class=\"paragraph\">Over three modules you built a complete regression pipeline \u2014 from a single predictor with modest explanatory power to a production-ready model deployed via pickle.</span>\n<table>\n<thead>\n<tr>\n<th>Module</th>\n<th>Technique</th>\n<th>RMSE</th>\n<th>Key finding</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Module 1</strong> (Maji Ndogo)</td>\n<td>Simple Linear Regression</td>\n<td>baseline</td>\n<td>Residuals are normal; framework is sound</td>\n</tr>\n<tr>\n<td><strong>Module 2</strong> (Maji Ndogo Part B)</td>\n<td>MLR \u2014 5 provincial temps</td>\n<td>~4,804</td>\n<td>VIF in thousands; multicollinearity is severe</td>\n</tr>\n<tr>\n<td><strong>Module 3</strong> (Maji Ndogo Predict)</td>\n<td>Correlation selection + Ridge</td>\n<td>~4,581</td>\n<td>~4.6% RMSE reduction; model is production-ready</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "c7e4eb07d4bac73ac127ad0ad1ea75cf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Readiness check:\n  \u2713 `fit_lasso_model` \u2014 defined with parameters ['df', 'feature_cols', 'alpha']\n  \u2713 `fit_ridge_model` \u2014 defined with parameters ['df', 'feature_cols', 'alpha']\n  \u2713 `generate_submission` \u2014 defined with parameters ['df_test_raw', 'feature_cols', 'scaler', 'model']\n  \u2713 `save_and_reload_model` \u2014 defined with parameters ['model', 'filepath']\n  \u2713 `select_features_by_correlation` \u2014 defined with parameters ['df', 'threshold']\n\nAll required functions are present and ready. You can submit.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    }
+  ]
+}
