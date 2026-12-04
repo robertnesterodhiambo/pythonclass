@@ -1,0 +1,513 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='Hbol-0' random-id='490cb15e-4e99-4d99-a876-936555fa2fd3'><marimo-anywidget data-initial-value='{&quot;model_id&quot;:&quot;ce866bab0dfc4ebe9fa43ae09561a10d&quot;}' data-label='null' data-model-id='&quot;ce866bab0dfc4ebe9fa43ae09561a10d&quot;'></marimo-anywidget></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "db836f29a670ef7e633053bb3067139f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "85380f4ca6e7a6f4a3e060fa42baa412",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><div align=\"center\" style=\" font-size: 80%; text-align: center; margin: 0 auto\">\n<img src=\"https://raw.githubusercontent.com/Explore-AI/Pictures/refs/heads/master/Python-Notebook-Banners/Code_challenge.png\"  style=\"display: block; margin-left: auto; margin-right: auto;\";/>\n</div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "8c72611cbcfaac8c6eb385dc041be4b5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"understanding-and-trusting-data\">Understanding and Trusting Data</h1>\n<span class=\"paragraph\">Data doesn't lie, but it can hide. When a government audit threatens to freeze the Ministry of Agriculture's funding, the gap between an unverified spreadsheet and a defensible dataset is three weeks of rigorous proof. In this project, you step into an emergency data audit for Maji Ndogo: you profile distributions, break rainfall down by province, weigh each crop's yield, and trace the true drivers of productivity through a Seaborn correlation heatmap. It is exactly the kind of high-stakes, story-driven exploratory data analysis that proves you can trust data under pressure.</span>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f <strong>Note that this code challenge is graded and will contribute to your overall marks for this module. Submit this notebook for grading.</strong></span>\n</blockquote></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "cffaec5b8eb35e261e16159b0369a8f3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"instructions\">Instructions</h3>\n<ul>\n<li>Do not add or remove cells in this notebook. Do not edit or remove the <code>### START FUNCTION</code> or <code>### END FUNCTION</code> comments. Do not add any code outside of the functions you are required to edit. Doing any of this will result in a mark of 0%.</li>\n<li>Answer the questions according to the specifications provided.</li>\n<li>Use the provided test cells to verify your output before submitting.</li>\n<li>Do not hard-code answers \u2014 your functions must work on unseen inputs.</li>\n<li>The use of StackOverflow, Google, and other online resources is permitted. The use of Generative AI tools \u2014 including ChatGPT, Claude, Copilot, and others \u2014 is also allowed and encouraged as a learning partner. However, the code you submit must reflect your own understanding. Copying a fellow student's code is a breach of the honor code. <a href=\"https://drive.google.com/file/d/1atFOPUQRLz5slb4Q1ASXh8QQfKyXVqrw/preview\" rel=\"noopener noreferrer\" target=\"_blank\">Read the honor code here</a>. Submitting code you do not understand is also a breach.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "3ad95e6574504f5909db788c25a1a4a6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The letter from the government auditor arrives on a Tuesday.</span>\n<span class=\"paragraph\">It is polite but unmistakable: the Ministry of Agriculture has three weeks to demonstrate that the Maji Ndogo farm survey data is accurate before it can be used to allocate funding. If the data cannot be independently verified, the entire project gets put on hold.</span>\n<span class=\"paragraph\">Sanaa reads the letter twice, puts it face-down on the desk, and turns to you.</span>\n<span class=\"paragraph\">\"We have weather stations across the region,\" she says. \"Five of them. They record temperature, rainfall, and pollution independently of our field teams \u2014 IoT sensors, real-time data. If our field measurements agree with the station readings, we have a defensible case.\" She pauses. \"If they do not...\"</span>\n<span class=\"paragraph\">She does not finish the sentence.</span>\n<span class=\"paragraph\">Your job starts now. The audit clock is running, and the first step is to understand the data as it stands \u2014 distribution by distribution, relationship by relationship, pattern by pattern. This notebook is your field report. Every chart you produce, every number you note down, is evidence you can take into that audit. Work carefully.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "9a7ca5afbdc95d7aa07aab6494ed0d8a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "C:\\Users\\neste\\AppData\\Local\\Temp\\marimo_15124\\__marimo__cell_Xref_.py:23: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).\nSee https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.\n  MD_agric_df.rename(columns={'Annual_yield': 'Crop_type_Temp', 'Crop_type': 'Annual_yield'}, inplace=True)\nC:\\Users\\neste\\AppData\\Local\\Temp\\marimo_15124\\__marimo__cell_Xref_.py:24: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).\nSee https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.\n  MD_agric_df.rename(columns={'Crop_type_Temp': 'Crop_type'}, inplace=True)\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Loaded: 5654 rows x 18 columns\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "39a117003db836af95f2e01308b6a193",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Expected output:</strong>\n<div class=\"language-text codehilite\"><pre><span></span><code>Loaded: 5654 rows x 18 columns\n</code></pre></div></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "703ccaba588a0d36e15c956a7d1f9345",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"data-dictionary\">Data Dictionary</h3>\n<span class=\"paragraph\"><strong>Geographic features</strong></span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Description</th>\n<th>Type</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Field_ID</td>\n<td>Unique identifier for each field</td>\n<td>BigInt</td>\n</tr>\n<tr>\n<td>Elevation</td>\n<td>Elevation above sea level in meters</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Latitude / Longitude</td>\n<td>Geographic coordinates in degrees</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Location</td>\n<td>Province the field is in</td>\n<td>Text</td>\n</tr>\n<tr>\n<td>Slope</td>\n<td>Slope of the land in degrees</td>\n<td>Float</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Weather features</strong></span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Description</th>\n<th>Type</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Rainfall</td>\n<td>Annual rainfall in mm</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Min_temperature_C</td>\n<td>Average minimum temperature in degrees C</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Max_temperature_C</td>\n<td>Average maximum temperature in degrees C</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Ave_temps</td>\n<td>Average temperature in degrees C</td>\n<td>Float</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Soil and crop features</strong></span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Description</th>\n<th>Type</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Soil_fertility</td>\n<td>Normalized fertility index, 0-1</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Soil_type</td>\n<td>Categorical soil classification</td>\n<td>Text</td>\n</tr>\n<tr>\n<td>pH</td>\n<td>Soil pH level</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Pollution_level</td>\n<td>Normalized pollution index, 0-1</td>\n<td>Float</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Farm management features</strong></span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Description</th>\n<th>Type</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Plot_size</td>\n<td>Field area in hectares</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Crop_type</td>\n<td>Type of crop grown</td>\n<td>Text</td>\n</tr>\n<tr>\n<td>Annual_yield</td>\n<td>Total annual yield in tonnes</td>\n<td>Float</td>\n</tr>\n<tr>\n<td>Standard_yield</td>\n<td>Normalized yield score, 0-1</td>\n<td>Float</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "09f0c69a24d367e76475120fbf11a6eb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-1-dataset-summary-metrics\">Challenge 1: Dataset Summary Metrics</h2>\n<span class=\"paragraph\">Every analysis starts by understanding what you are working with. Before building complex charts, let's extract the essential dimensions: how many columns the joined survey has, and the average elevation across all fields.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_dataset_summary</code> that accepts the dataset and returns a tuple <code>(number_of_columns, mean_elevation)</code>, where <code>number_of_columns</code> is an <code>int</code> and <code>mean_elevation</code> is the mean of the <code>Elevation</code> column.</span>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f Do not change the function name <code>get_dataset_summary</code>.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>(18, 637.7907086314113)\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "bbe56942c8071ec5609db116c02375a8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "577ea3e000981d369dee1e0b1fb87127",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "(18, 637.7907086314113)\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "f61d6cfbfeee6949e896e7bc1e893cb8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-2-rainfall-by-location\">Challenge 2: Rainfall by Location</h2>\n<span class=\"paragraph\">The overall <code>Rainfall</code> distribution shows multiple peaks \u2014 a sign that different sub-populations are being averaged together. Breaking it down by province reveals the hidden structure, and tells the audit which regions are genuinely dry and which are wet.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_mean_rainfall_by_location</code> that calculates the mean <code>Rainfall</code> grouped by <code>Location</code> and returns it as a pandas Series sorted in <strong>ascending</strong> order of values.</span>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f Do not change the function name <code>get_mean_rainfall_by_location</code>.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">Location</span>\n<span class=\"nx\">Rural_Amanzi</span><span class=\"w\">       </span><span class=\"m m-Double\">723.628958</span>\n<span class=\"nx\">Rural_Kilimani</span><span class=\"w\">     </span><span class=\"m m-Double\">791.352426</span>\n<span class=\"nx\">Rural_Hawassa</span><span class=\"w\">     </span><span class=\"m m-Double\">1325.941003</span>\n<span class=\"nx\">Rural_Akatsi</span><span class=\"w\">      </span><span class=\"m m-Double\">1584.884457</span>\n<span class=\"nx\">Rural_Sokoto</span><span class=\"w\">      </span><span class=\"m m-Double\">1705.079431</span>\n<span class=\"nx\">Name</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">Rainfall</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"nx\">dtype</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">float64</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "d5fa7597bc3a7ac70fb37206aaed6059",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "192bbf7a71c4e7362454d56caecbe55a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Location\nRural_Amanzi       723.628958\nRural_Kilimani     791.352426\nRural_Hawassa     1325.941003\nRural_Akatsi      1584.884457\nRural_Sokoto      1705.079431\nName: Rainfall, dtype: float64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "20d5bf7d80e8fcd83b171e72154948de",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Amanzi and Kilimani are the dry provinces; Sokoto receives more than twice their rainfall. That spread is exactly what a per-location KDE plot would show as separated peaks.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "a563c11491bbc08053c377aceea1e625",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-3-crop-distribution-volume\">Challenge 3: Crop Distribution Volume</h2>\n<span class=\"paragraph\">Before diving into continuous relationships, it helps to understand the categorical landscape. How many fields are planted with each crop type? This Series drives both a bar chart and a pie chart.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_crop_counts</code> that counts the number of fields per <code>Crop_type</code> and returns a pandas Series sorted in <strong>descending</strong> order of counts.</span>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f Do not change the function name <code>get_crop_counts</code>.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">Crop_type</span>\n<span class=\"nx\">wheat</span><span class=\"w\">      </span><span class=\"mi\">1342</span>\n<span class=\"nx\">tea</span><span class=\"w\">         </span><span class=\"mi\">913</span>\n<span class=\"nx\">potato</span><span class=\"w\">      </span><span class=\"mi\">823</span>\n<span class=\"nx\">cassava</span><span class=\"w\">     </span><span class=\"mi\">672</span>\n<span class=\"nx\">banana</span><span class=\"w\">      </span><span class=\"mi\">633</span>\n<span class=\"nx\">coffee</span><span class=\"w\">      </span><span class=\"mi\">607</span>\n<span class=\"nx\">maize</span><span class=\"w\">       </span><span class=\"mi\">399</span>\n<span class=\"nx\">rice</span><span class=\"w\">        </span><span class=\"mi\">265</span>\n<span class=\"nx\">Name</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">count</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"nx\">dtype</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">int64</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "d94970d15ec358d460769dd7e4a8bf5c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "5862e9f8da487ff9f70de8482ebdcad4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Crop_type\nwheat      1342\ntea         913\npotato      823\ncassava     672\nbanana      633\ncoffee      607\nmaize       399\nrice        265\nName: count, dtype: int64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "6280edce370f3d39407c0e39d4f2ff54",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Wheat dominates the survey; rice is rare. An imbalance like this matters later \u2014 any model trained on this data will see wheat five times as often as rice.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "122e214dffeb9007a24a93ba88f1d2f3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-4-crop-median-yields\">Challenge 4: Crop Median Yields</h2>\n<span class=\"paragraph\">A violin plot shows the full distribution of a continuous variable across categories. Let's isolate the precise median annual yields across crop varieties to locate the performance peaks.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_median_yield_by_crop</code> that calculates the median <code>Annual_yield</code> grouped by <code>Crop_type</code> and returns a pandas Series sorted in <strong>descending</strong> order of median yield.</span>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f Do not change the function name <code>get_median_yield_by_crop</code>.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">Crop_type</span>\n<span class=\"nx\">rice</span><span class=\"w\">       </span><span class=\"m m-Double\">1.734914</span>\n<span class=\"nx\">tea</span><span class=\"w\">        </span><span class=\"m m-Double\">1.657955</span>\n<span class=\"nx\">cassava</span><span class=\"w\">    </span><span class=\"m m-Double\">1.447799</span>\n<span class=\"nx\">maize</span><span class=\"w\">      </span><span class=\"m m-Double\">1.446741</span>\n<span class=\"nx\">coffee</span><span class=\"w\">     </span><span class=\"m m-Double\">1.405154</span>\n<span class=\"nx\">banana</span><span class=\"w\">     </span><span class=\"m m-Double\">1.391763</span>\n<span class=\"nx\">wheat</span><span class=\"w\">      </span><span class=\"m m-Double\">1.389082</span>\n<span class=\"nx\">potato</span><span class=\"w\">     </span><span class=\"m m-Double\">1.283974</span>\n<span class=\"nx\">Name</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">Annual_yield</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"nx\">dtype</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">float64</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "7c946bbf2fd5be1188b33ddd90e244fd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "b1d0517dbcbb0be530376cd2046468bb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Crop_type\nrice       1.734914\ntea        1.657955\ncassava    1.447799\nmaize      1.446741\ncoffee     1.405154\nbanana     1.391763\nwheat      1.389082\npotato     1.283974\nName: Annual_yield, dtype: float64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "4389a53d212b200e162b1ecc31c28635",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Rice is rare (Challenge 3) but its median yield is the highest \u2014 a pattern worth flagging for the audit, since low-volume, high-yield crops are easy to overlook in an averaged view.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "2c495d58aa981851eff54d14ef4f1316",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-5-temperature-and-elevation-correlation\">## Challenge 5: Temperature and Elevation Correlation</h2>\n<span class=\"paragraph\">Scatter plots reveal how two continuous variables relate. Let's quantify the linear connection between altitude and average ambient temperature with a single Pearson coefficient.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_elevation_temp_correlation</code> that computes the Pearson correlation coefficient between <code>Elevation</code> and <code>Ave_temps</code>, returned as a <code>float</code>.</span>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f Do not change the function name <code>get_elevation_temp_correlation</code>.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-cbmbas codehilite\"><pre><span></span><code><span class=\"mf\">0.20306114718387722</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "fe2d399a5e9c69c7ef5eb259b98542a4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "3e9ef7c7ec59c922d2787b46ea86a176",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "0.20306114718387702\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "d2dffa6c43add99d10ef648e10e32ef8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">A weak positive correlation. One might expect higher elevation to mean <em>cooler</em> temperatures, so a mild positive value is itself an audit flag \u2014 the kind of \"does this make physical sense?\" check that validating data against independent sensors is meant to catch.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "0fc6009fa4e7f0001dfc28c87028f12b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-6-yield-correlations\">Challenge 6: Yield Correlations</h2>\n<span class=\"paragraph\">A correlation matrix measures how strongly each numerical variable relates to every other. Values close to 1 or -1 indicate a strong linear relationship. Here we ask: what actually drives <code>Standard_yield</code>?</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_yield_correlations</code> that:</span>\n<ul>\n<li>Considers these feature columns only: <code>['Elevation', 'Slope', 'Rainfall', 'Min_temperature_C', 'Max_temperature_C', 'Ave_temps', 'Soil_fertility', 'pH', 'Pollution_level', 'Plot_size', 'Annual_yield']</code>.</li>\n<li>Computes each feature's Pearson correlation with <code>Standard_yield</code>.</li>\n<li>Returns the result as a pandas Series sorted in <strong>descending order of absolute value</strong> (strongest relationship first).</li>\n</ul>\n<blockquote>\n<span class=\"paragraph\">\u26a0\ufe0f Do not change the function name <code>get_yield_correlations</code>.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">Pollution_level</span><span class=\"w\">     </span><span class=\"o\">-</span><span class=\"m m-Double\">0.285761</span>\n<span class=\"nx\">Annual_yield</span><span class=\"w\">         </span><span class=\"m m-Double\">0.220812</span>\n<span class=\"nx\">pH</span><span class=\"w\">                  </span><span class=\"o\">-</span><span class=\"m m-Double\">0.196613</span>\n<span class=\"nx\">Min_temperature_C</span><span class=\"w\">    </span><span class=\"m m-Double\">0.144233</span>\n<span class=\"nx\">Elevation</span><span class=\"w\">            </span><span class=\"m m-Double\">0.129248</span>\n<span class=\"nx\">Max_temperature_C</span><span class=\"w\">   </span><span class=\"o\">-</span><span class=\"m m-Double\">0.111649</span>\n<span class=\"nx\">Soil_fertility</span><span class=\"w\">       </span><span class=\"m m-Double\">0.070205</span>\n<span class=\"nx\">Slope</span><span class=\"w\">                </span><span class=\"m m-Double\">0.056991</span>\n<span class=\"nx\">Rainfall</span><span class=\"w\">             </span><span class=\"m m-Double\">0.039217</span>\n<span class=\"nx\">Plot_size</span><span class=\"w\">           </span><span class=\"o\">-</span><span class=\"m m-Double\">0.017014</span>\n<span class=\"nx\">Ave_temps</span><span class=\"w\">            </span><span class=\"m m-Double\">0.006786</span>\n<span class=\"nx\">Name</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">Standard_yield</span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"nx\">dtype</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">float64</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "50e58195721ad8f55b85762aadb3c799",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "57839d9bbfdd03d0e8edae63f582880c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Pollution_level     -0.285761\nAnnual_yield         0.220812\npH                  -0.196613\nMin_temperature_C    0.144233\nElevation            0.129248\n                       ...   \nSoil_fertility       0.070205\nSlope                0.056991\nRainfall             0.039217\nPlot_size           -0.017014\nAve_temps            0.006786\nName: Standard_yield, Length: 11, dtype: float64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "11a20047da9daff61c7e9027a277af42",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><code>Pollution_level</code> is the strongest single correlate of standardized yield (negative \u2014 more pollution, lower yield), ahead of soil and weather. None of the relationships is especially strong, which tells the audit that yield is multi-causal: no single field measurement explains it, so the data must be trusted as a whole, not by any one column.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "f7a2f95bac60a9443bbefdb93af769cf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"wrap-up\">Wrap Up</h2>\n<span class=\"paragraph\">You have completed the exploratory analysis of the Maji Ndogo farm survey dataset.</span>\n<span class=\"paragraph\">Six challenges have mapped out a growing picture of what the data actually contains \u2014 which provinces are dry (Amanzi, Kilimani) and which are wet (Sokoto), which crops dominate (wheat) and which are rare-but-productive (rice), and which variables move together (pollution and yield) versus on their own. Each result is a line in the field report you can take into the audit: independently checkable, reproducible from the database, and honest about how strong \u2014 or weak \u2014 each relationship really is.</span>\n<span class=\"paragraph\">That last point is the heart of <em>trusting</em> data: an analyst who reports a weak correlation as weak is worth more than one who oversells it. Ensure all unit tests pass before final submission \u2014 then walk into that audit with evidence you can defend line by line.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "68186a631570c9970dd65bf6d323209d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Readiness check:\n  \u2713 `get_crop_counts` \u2014 defined with parameters ['df']\n  \u2713 `get_dataset_summary` \u2014 defined with parameters ['df']\n  \u2713 `get_elevation_temp_correlation` \u2014 defined with parameters ['df']\n  \u2713 `get_mean_rainfall_by_location` \u2014 defined with parameters ['df']\n  \u2713 `get_median_yield_by_crop` \u2014 defined with parameters ['df']\n  \u2713 `get_yield_correlations` \u2014 defined with parameters ['df']\n\nAll required functions are present and ready. You can submit.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    }
+  ]
+}
