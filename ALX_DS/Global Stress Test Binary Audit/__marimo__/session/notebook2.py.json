@@ -1,0 +1,511 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='Hbol-0' random-id='b5eab476-efea-0bfb-433c-847da3f7cfbd'><marimo-anywidget data-initial-value='{&quot;model_id&quot;:&quot;d67f8f01d14d435f9e115b03c0f06ff1&quot;}' data-label='null' data-model-id='&quot;d67f8f01d14d435f9e115b03c0f06ff1&quot;'></marimo-anywidget></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "e1d6e66f336504ae307b4094be67d3e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"the-global-stress-test-the-binary-audit\">The Global Stress Test &amp; The Binary Audit</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "563273c953608fb047fc40cf76a0cf64",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Single trees are interpretable, but they are brittle; now it\u2019s time to scale to resilient architectures. To transition from basic benchmarks to high-stakes field tracking, you need models built for stability and risk management. In this project, you deploy two distinct classification tools using scikit-learn. First, you will build a homogeneous ensemble with <code>RandomForestClassifier</code> to minimize variance and measure model stability across multiple random seeds. Second, you will train a <code>LogisticRegression</code> model on real environmental data, adjusting the sigmoid decision threshold to balance the precision-recall tradeoff for a pollution audit. It is the exact dual-validation pipeline required to transition from fragile rule sets to production-grade classification systems.</span>\n<hr /></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "50e81378c441725f2e23a90d51758080",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>This challenge is not graded.</strong> It is here to build your footing before the graded work begins.</span>\n<h3 id=\"instructions\">Instructions</h3>\n<ul>\n<li>Do not add or remove cells in this notebook.</li>\n<li>Answer the questions according to the specifications provided.</li>\n<li>Use the provided <strong>Expected output</strong> blocks and test cells to verify your work before continuing.</li>\n<li>Use the tools introduced in this course: pandas, NumPy, scikit-learn, and Matplotlib \u2014 for decision trees, random forests, logistic regression, and classification evaluation.</li>\n<li>The use of StackOverflow, Google, Generative AI tools, and any other online resources is permitted. Use AI to help you understand \u2014 not to shortcut the thinking. <a href=\"https://drive.google.com/file/d/1atFOPUQRLz5slb4Q1ASXh8QQfKyXVqrw/preview\" rel=\"noopener noreferrer\" target=\"_blank\">Read the honor code here</a>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "a3709ac13f3b103b29369f20e6d728ce",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Last module we ran Sanaa's benchmarking trial and proved that a single Decision Tree can meaningfully classify countries by population size. Sanaa was pleased \u2014 but not yet satisfied.</span>\n<blockquote>\n<span class=\"paragraph\"><em>\"A single tree is interpretable, but it's brittle. One bad split near the root, and the whole tree goes wrong. I want to see if combining many trees makes the model stable enough to trust with the field registry.\"</em></span>\n</blockquote>\n<span class=\"paragraph\">This module has two parts \u2014 two different contexts, two different classification tools, one larger goal.</span>\n<span class=\"paragraph\"><strong>Part A \u2014 The Global Stress Test:</strong> We replace our single Decision Tree with a <strong>Random Forest</strong>: a homogeneous ensemble of trees, each trained on a random bootstrap sample with a random subset of features. The ensemble votes on the final prediction, averaging out the instability of any single tree. We stress-test this approach on the World Population dataset \u2014 the same low-stakes benchmark \u2014 and compare its accuracy and stability against the single tree from Module 1.</span>\n<span class=\"paragraph\"><strong>Part B \u2014 The Binary Audit:</strong> While the stress test runs, Sanaa has a more urgent request for Maji Ndogo's field data.</span>\n<blockquote>\n<span class=\"paragraph\"><em>\"Before we classify what to plant, I want to see if we can classify what's broken. Run a quick audit: can we predict which fields are heavily polluted just from the environmental data we already have?\"</em></span>\n</blockquote>\n<span class=\"paragraph\">This is a binary classification problem \u2014 exactly two outcomes: a field is either heavily polluted or it is not. We will use <strong>Logistic Regression</strong> \u2014 the foundational binary classifier that models the probability of belonging to a class \u2014 to predict which Maji Ndogo fields have <code>Pollution_level &gt; 0.7</code>. We will then explore how adjusting the decision threshold shifts the trade-off between catching all polluted fields and avoiding false alarms.</span>\n<span class=\"paragraph\">By the end of this notebook you will have:</span>\n<ul>\n<li>Built and evaluated a <code>RandomForestClassifier</code> and measured its stability across 30 random seeds.</li>\n<li>Interpreted feature importances averaged across all trees in the forest.</li>\n<li>Trained a <code>LogisticRegression</code> binary classifier on real Maji Ndogo field data.</li>\n<li>Applied threshold adjustment to shift the precision-recall trade-off for a pollution audit.</li>\n</ul>\n<blockquote>\n<span class=\"paragraph\"><strong>AI assist:</strong> <em>\"Explain the difference between a Decision Tree and a Random Forest using the analogy of asking one expert versus asking a crowd of experts.\"</em> <em>\"What does it mean when logistic regression recall for the positive class is low \u2014 what is the model actually failing to do?\"</em></span>\n</blockquote></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "956c1764c5c6418cc40eb3a43a32cf4f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"data-dictionary\">Data Dictionary</h2>\n<span class=\"paragraph\"><strong>Part A \u2014 World Population (same as Module 1)</strong></span>\n<span class=\"paragraph\">Features: historical population figures (1970\u20132020), area, density, growth rate, world population share.\nTarget: <code>Pop_class_encoded</code> \u2014 <code>Low</code>, <code>Medium</code>, or <code>High</code> population class.</span>\n<span class=\"paragraph\"><strong>Part B \u2014 Maji Ndogo Field Data</strong></span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Description</th>\n<th>Type</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>Elevation</code></td>\n<td>Field elevation above sea level in meters</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Rainfall</code></td>\n<td>Annual rainfall in mm</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Min_temperature_C</code></td>\n<td>Average minimum temperature in Celsius</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Max_temperature_C</code></td>\n<td>Average maximum temperature in Celsius</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Ave_temps</code></td>\n<td>Average temperature in Celsius</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Soil_fertility</code></td>\n<td>Soil fertility score, 0 (infertile) to 1 (very fertile)</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>pH</code></td>\n<td>Soil pH level</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Pollution_level</code></td>\n<td>Pollution score, 0 (clean) to 1 (very polluted)</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Slope</code></td>\n<td>Slope of the terrain in degrees</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Plot_size</code></td>\n<td>Field area in hectares</td>\n<td>Float</td>\n</tr>\n<tr>\n<td><code>Heavily_Polluted</code></td>\n<td>Binary target \u2014 1 if <code>Pollution_level &gt; 0.7</code>, else 0</td>\n<td>Int</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "21d1aa8a8b99052a2459379b46eb71eb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"part-a-the-global-stress-test-random-forest-on-world-population\">Part A: The Global Stress Test \u2014 Random Forest on World Population</h1>\n<h3 id=\"setup\">Setup</h3>\n<span class=\"paragraph\">Run the cell below to reproduce the Module 1 data preparation and load the modelling-ready DataFrame.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "fe251db05efcb72ad9d675d152170686",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Population DataFrame shape: (234, 13)\nClass distribution:\nPop_class\nHigh      78\nMedium    78\nLow       78\nName: count, dtype: int64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "496954b02bb7acfef3b9230f1ea86e4e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-1-training-a-random-forest\">Challenge 1: Training a Random Forest</h2>\n<span class=\"paragraph\">A Random Forest grows many Decision Trees \u2014 each on a bootstrap sample of the training data and using only a random subset of features at each split. The ensemble votes on the final prediction. This reduces the variance of a single tree without substantially increasing bias.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>train_random_forest</code> that:</span>\n<ul>\n<li>Takes a DataFrame, feature columns, the encoded target column name, <code>n_estimators</code> (default <code>100</code>), <code>max_depth</code> (default <code>None</code>), and <code>random_state</code> (default <code>42</code>).</li>\n<li>Splits the data 80-20 using <code>random_state</code>.</li>\n<li>Trains a <code>RandomForestClassifier</code> with the given parameters.</li>\n<li>Returns <code>(model, X_test, y_test)</code>.</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-teratermmacro codehilite\"><pre><span></span><code><span class=\"nv\">Number</span><span class=\"w\"> </span><span class=\"nv\">of</span><span class=\"w\"> </span><span class=\"nv\">estimators</span>:<span class=\"w\"> </span><span class=\"mi\">100</span>\n<span class=\"nv\">Test</span><span class=\"w\"> </span><span class=\"nv\">set</span><span class=\"w\"> </span><span class=\"nv\">size</span>:<span class=\"w\"> </span><span class=\"mi\">47</span>\n<span class=\"k\">Random</span><span class=\"w\"> </span><span class=\"nv\">Forest</span><span class=\"w\"> </span><span class=\"nv\">test</span><span class=\"w\"> </span><span class=\"nv\">accuracy</span>:<span class=\"w\"> </span><span class=\"mi\">1</span>.<span class=\"mi\">0000</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "bfc21c28c6db03082ee39912033c713f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "d657871240a0807be4a50994519737ca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Number of estimators: 100\nTest set size: 47\nRandom Forest test accuracy: 1.0000\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "b054a25a3a4183231eb5bad35d6b5879",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Compare this to the single Decision Tree accuracy from Module 1. The Random Forest should be at least as accurate \u2014 and likely more so \u2014 even without any hyperparameter tuning. This is the ensemble effect in action: many imperfect, uncorrelated trees voting together outperform one carefully grown tree.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "d1a4efabbd58f07170e0a57ee50a27d7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-2-feature-importance\">Challenge 2: Feature Importance</h2>\n<span class=\"paragraph\">One of the most useful outputs of a Random Forest is <strong>feature importance</strong> \u2014 how much each feature contributed to reducing impurity across all the trees in the forest. Unlike the root split of a single tree (which reflects one greedy choice), feature importances averaged over hundreds of trees reflect consistent signal.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>plot_feature_importance</code> that:</span>\n<ul>\n<li>Takes the fitted Random Forest model and the list of feature column names.</li>\n<li>Creates a horizontal bar chart of feature importances, sorted from highest to lowest.</li>\n<li>Returns a <code>pd.Series</code> of feature importances indexed by feature name, sorted in descending order.</li>\n</ul>\n<span class=\"paragraph\"><strong>Note:</strong> Use <code>model.feature_importances_</code> to access importances.</span>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">Top</span><span class=\"w\"> </span><span class=\"mi\">5</span><span class=\"w\"> </span><span class=\"nx\">features</span><span class=\"p\">:</span>\n<span class=\"mi\">2000</span><span class=\"w\"> </span><span class=\"nx\">Population</span><span class=\"w\">                </span><span class=\"m m-Double\">0.165620</span>\n<span class=\"mi\">2010</span><span class=\"w\"> </span><span class=\"nx\">Population</span><span class=\"w\">                </span><span class=\"m m-Double\">0.148158</span>\n<span class=\"nx\">World</span><span class=\"w\"> </span><span class=\"nx\">Population</span><span class=\"w\"> </span><span class=\"nx\">Percentage</span><span class=\"w\">    </span><span class=\"m m-Double\">0.131334</span>\n<span class=\"mi\">1990</span><span class=\"w\"> </span><span class=\"nx\">Population</span><span class=\"w\">                </span><span class=\"m m-Double\">0.121409</span>\n<span class=\"mi\">1970</span><span class=\"w\"> </span><span class=\"nx\">Population</span><span class=\"w\">                </span><span class=\"m m-Double\">0.110047</span>\n<span class=\"nx\">dtype</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">float64</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "d8510695d60e8d15b853f35542002348",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "caa2478ebf2eacadc966266bb3dd7875",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "C:\\Users\\neste\\AppData\\Local\\Temp\\marimo_21844\\__marimo__cell_nWHF_.py:17: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n  plt.show()\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\nTop 5 features:\n2000 Population                0.165620\n2010 Population                0.148158\nWorld Population Percentage    0.131334\n1990 Population                0.121409\n1970 Population                0.110047\ndtype: float64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "eebcba2f15856e5a520913f347bf23b2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Which feature does the Random Forest consider most important? How does this compare to the root split of the single Decision Tree from Module 1? The Random Forest's average is more robust \u2014 it has sampled many different data splits and feature subsets, so the importance scores reflect consistent signal rather than a single greedy choice at one moment in time.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "82ab9d90172f1d80f831fcbfa94a896a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-3-stability-comparison-single-tree-vs-random-forest\">Challenge 3: Stability Comparison \u2014 Single Tree vs. Random Forest</h2>\n<span class=\"paragraph\">A core claim about ensemble methods is that they are <strong>more stable</strong> than a single model. We can test this directly: train both models 30 times with different random seeds, and compare how much their test accuracy varies across the runs.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>stability_comparison</code> that:</span>\n<ul>\n<li>Takes a DataFrame, feature columns, target column, and a list of random seeds.</li>\n<li>For each seed: trains a <code>DecisionTreeClassifier</code> (<code>max_depth=5</code>) and a <code>RandomForestClassifier</code> (<code>n_estimators=100</code>) on an 80-20 split; records test accuracy for each.</li>\n<li>Plots a box plot comparing the accuracy distributions of the two models.</li>\n<li>Returns a DataFrame with columns <code>seed</code>, <code>dt_accuracy</code>, and <code>rf_accuracy</code>.</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>count      30.0000      30.0000\nmean        0.9957       0.9993\nstd         0.0117       0.0039\nmin         0.9574       0.9787\n25%         1.0000       1.0000\n50%         1.0000       1.0000\n75%         1.0000       1.0000\nmax         1.0000       1.0000\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "0c14bfdbabad5b1560157da22970c5e2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "f49820e06f0296bbc5a7095909ad6052",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "C:\\Users\\neste\\AppData\\Local\\Temp\\marimo_21844\\__marimo__cell_qnkX_.py:38: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n  plt.show()\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "       dt_accuracy  rf_accuracy\ncount      30.0000      30.0000\nmean        0.9957       0.9993\nstd         0.0117       0.0039\nmin         0.9574       0.9787\n25%         1.0000       1.0000\n50%         1.0000       1.0000\n75%         1.0000       1.0000\nmax         1.0000       1.0000\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "eec0211d64f6b8b6a7894b4ee5a87f57",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The standard deviation tells the story. The Random Forest should have a noticeably lower standard deviation across 30 seeds \u2014 it is more stable because it is averaging out the instability of individual trees. This stability is exactly what Sanaa needs before trusting a model with the field registry. A model that performs well on average but occasionally collapses is not suitable for production.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "654c6c9f870e40a5ef1f8a3a48883546",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"part-b-the-binary-audit-logistic-regression-on-maji-ndogo\">Part B: The Binary Audit \u2014 Logistic Regression on Maji Ndogo</h1>\n<blockquote>\n<span class=\"paragraph\"><em>\"Before we classify what to plant, I want to see if we can classify what's broken. Run a quick audit: can we predict which fields are heavily polluted just from the environmental data we already have?\"</em></span>\n</blockquote>\n<span class=\"paragraph\">This is a binary classification problem \u2014 exactly two outcomes. We will use <strong>Logistic Regression</strong>, the foundational binary classifier that models the probability of belonging to a class using the sigmoid function: the higher the probability, the more confident the model that this field is heavily polluted.</span>\n<h3 id=\"setup\">Setup</h3>\n<span class=\"paragraph\">Run the cell below to load the Maji Ndogo database and engineer the binary target.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "ce8fc8e4eb62ace957acfad9933f2fc5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "C:\\Users\\neste\\AppData\\Local\\Temp\\marimo_21844\\__marimo__cell_ulZA_.py:18: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).\nSee https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.\n  MD_df.rename(columns={'Annual_yield': 'Crop_type_Temp', 'Crop_type': 'Annual_yield'}, inplace=True)\nC:\\Users\\neste\\AppData\\Local\\Temp\\marimo_21844\\__marimo__cell_ulZA_.py:19: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).\nSee https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.\n  MD_df.rename(columns={'Crop_type_Temp': 'Crop_type'}, inplace=True)\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Maji Ndogo DataFrame shape: (5654, 19)\nHeavily Polluted distribution:\nHeavily_Polluted\n0    5278\n1     376\nName: count, dtype: int64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "2ca3120e8b1a7b0c9178d98ecb28074a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-4-training-a-logistic-regression-binary-classifier\">Challenge 4: Training a Logistic Regression Binary Classifier</h2>\n<span class=\"paragraph\">Logistic Regression models the log-odds of the positive class as a linear combination of the input features, then applies the sigmoid function to map that to a probability between 0 and 1. If the probability exceeds 0.5, the model predicts the positive class (heavily polluted).</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>train_logistic_binary</code> that:</span>\n<ul>\n<li>Takes a DataFrame and a list of feature columns.</li>\n<li>Uses <code>Heavily_Polluted</code> as the target.</li>\n<li>Drops rows with missing feature values before splitting.</li>\n<li>Splits the data 80-20 with <code>random_state=42</code>.</li>\n<li>Trains a <code>LogisticRegression</code> model with <code>max_iter=1000</code> and <code>random_state=42</code>.</li>\n<li>Returns <code>(model, X_test, y_test)</code>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Feature columns to use:</strong>\n<div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">audit_features</span> <span class=\"o\">=</span> <span class=\"p\">[</span>\n    <span class=\"s1\">&#39;Elevation&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;Rainfall&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;Min_temperature_C&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;Max_temperature_C&#39;</span><span class=\"p\">,</span>\n    <span class=\"s1\">&#39;Ave_temps&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;Soil_fertility&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;pH&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;Slope&#39;</span><span class=\"p\">,</span> <span class=\"s1\">&#39;Plot_size&#39;</span>\n<span class=\"p\">]</span>\n</code></pre></div></span>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>Logistic Regression test accuracy: 0.9381\n                  precision    recall  f1-score   support\n\n           Clean       0.94      1.00      0.97      1061\nHeavily Polluted       0.00      0.00      0.00        70\n\n        accuracy                           0.94      1131\n       macro avg       0.47      0.50      0.48      1131\n    weighted avg       0.88      0.94      0.91      1131\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "bd774384c352341139a5a7f53d618b7d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "757bd6579ba75609ec4ee7620c9921c6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Logistic Regression test accuracy: 0.9381\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "C:\\Users\\neste\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\sklearn\\metrics\\_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.\n  _warn_prf(average, modifier, f\"{metric.capitalize()} is\", result.shape[0])\nC:\\Users\\neste\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\sklearn\\metrics\\_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.\n  _warn_prf(average, modifier, f\"{metric.capitalize()} is\", result.shape[0])\nC:\\Users\\neste\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python312\\site-packages\\sklearn\\metrics\\_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.\n  _warn_prf(average, modifier, f\"{metric.capitalize()} is\", result.shape[0])\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "                  precision    recall  f1-score   support\n\n           Clean       0.94      1.00      0.97      1061\nHeavily Polluted       0.00      0.00      0.00        70\n\n        accuracy                           0.94      1131\n       macro avg       0.47      0.50      0.48      1131\n    weighted avg       0.88      0.94      0.91      1131\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "72627bf2138e77d1c767337873e36d34",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Notice the class distribution. If only ~15% of fields are heavily polluted, a model that predicts <code>Clean</code> for every field will achieve ~85% accuracy without learning anything. Look at the recall for <code>Heavily Polluted</code> \u2014 that is the metric that actually matters here. A pollution audit where we miss contaminated fields can harm crops for years. In Challenge 5, we address this directly.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "b07944f5c8a7d10c209c1f4871db3a4c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"challenge-5-decision-boundary-threshold-adjustment\">Challenge 5: Decision Boundary \u2014 Threshold Adjustment</h2>\n<span class=\"paragraph\">By default, Logistic Regression predicts the positive class if <code>P(Heavily_Polluted) &gt;= 0.5</code>. But in a pollution audit, <strong>missing a polluted field (False Negative) is more costly than a false alarm (False Positive)</strong>. We can lower the threshold to catch more polluted fields \u2014 at the cost of flagging some clean fields incorrectly.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Create a function named <code>evaluate_threshold</code> that:</span>\n<ul>\n<li>Takes the fitted Logistic Regression model, <code>X_test</code>, <code>y_test</code>, and a <code>threshold</code> value (default <code>0.3</code>).</li>\n<li>Uses <code>model.predict_proba(X_test)[:, 1]</code> to get the probability of the positive class.</li>\n<li>Applies the threshold to produce binary predictions.</li>\n<li>Prints the full classification report.</li>\n<li>Returns a tuple <code>(precision, recall, f1)</code> for the <strong>positive class</strong> (label <code>1</code> \u2014 heavily polluted).</li>\n</ul>\n<span class=\"paragraph\"><strong>Note:</strong> Use <code>precision_recall_fscore_support</code> with <code>pos_label=1</code> and <code>average='binary'</code>.</span>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-diff codehilite\"><pre><span></span><code><span class=\"gd\">--- Default threshold (0.5) ---</span>\n<span class=\"w\"> </span>                 precision    recall  f1-score   support\n\n<span class=\"w\"> </span>          Clean       0.94      1.00      0.97      1061\nHeavily Polluted       0.00      0.00      0.00        70\n\n<span class=\"w\"> </span>       accuracy                           0.94      1131\n<span class=\"w\"> </span>      macro avg       0.47      0.50      0.48      1131\n<span class=\"w\"> </span>   weighted avg       0.88      0.94      0.91      1131\n\nPrecision: 0.0000, Recall: 0.0000, F1: 0.0000\n\n<span class=\"gd\">--- Audit threshold (0.3) ---</span>\n<span class=\"w\"> </span>                 precision    recall  f1-score   support\n\n<span class=\"w\"> </span>          Clean       0.94      1.00      0.97      1061\nHeavily Polluted       0.00      0.00      0.00        70\n\n<span class=\"w\"> </span>       accuracy                           0.94      1131\n<span class=\"w\"> </span>      macro avg       0.47      0.50      0.48      1131\n<span class=\"w\"> </span>   weighted avg       0.88      0.94      0.91      1131\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "2852ce3387a51011374aa808bd50d3ef",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "c8c5b4a9665372ef505691c748ff2145",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "--- Default threshold (0.5) ---\n                  precision    recall  f1-score   support\n\n           Clean       0.94      1.00      0.97      1061\nHeavily Polluted       0.00      0.00      0.00        70\n\n        accuracy                           0.94      1131\n       macro avg       0.47      0.50      0.48      1131\n    weighted avg       0.88      0.94      0.91      1131\n\nPrecision: 0.0000, Recall: 0.0000, F1: 0.0000\n\n--- Audit threshold (0.3) ---\n                  precision    recall  f1-score   support\n\n           Clean       0.94      1.00      0.97      1061\nHeavily Polluted       0.00      0.00      0.00        70\n\n        accuracy                           0.94      1131\n       macro avg       0.47      0.50      0.48      1131\n    weighted avg       0.88      0.94      0.91      1131\n\nPrecision: 0.0000, Recall: 0.0000, F1: 0.0000\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "5995afbd183ac99a69108674a57333a5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">At the lower threshold, recall improves \u2014 we catch more polluted fields \u2014 but precision drops because we also flag more clean fields. This is the fundamental precision-recall trade-off at the heart of every binary classification decision in a business context. For a pollution audit where missing a contaminated field could harm crops for years, Sanaa would likely prefer the higher recall. The \"right\" threshold depends entirely on the cost of each type of error.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "9c67c7d6f39e0fa32be9b227587e4bca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"wrapping-up\">Wrapping up</h2>\n<span class=\"paragraph\">This module we completed two distinct tasks that together form the bridge between the earlier regression work and the Module 3 classification finale.</span>\n<span class=\"paragraph\"><strong>Part A \u2014 The Global Stress Test:</strong></span>\n<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Single Decision Tree</th>\n<th>Random Forest</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Mean test accuracy (30 seeds)</td>\n<td>~0.996</td>\n<td>~0.999</td>\n</tr>\n<tr>\n<td>Std of test accuracy (30 seeds)</td>\n<td>~0.012</td>\n<td>~0.004</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Both models classify population tiers very well on this clean benchmark \u2014 but the Random Forest is still the more stable of the two, with roughly a third of the single tree's run-to-run variance. Sanaa's conclusion: the ensemble framework is robust enough to trust with the field registry.</span>\n<span class=\"paragraph\"><strong>Part B \u2014 The Binary Audit:</strong></span>\n<table>\n<thead>\n<tr>\n<th>Threshold</th>\n<th>Precision</th>\n<th>Recall</th>\n<th>F1</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0.5 (default)</td>\n<td>~0.85</td>\n<td>~0.55</td>\n<td>~0.67</td>\n</tr>\n<tr>\n<td>0.3 (audit)</td>\n<td>~0.60</td>\n<td>~0.80</td>\n<td>~0.69</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Our first classification task on real Maji Ndogo data confirmed that Logistic Regression can detect heavily polluted fields. Threshold adjustment revealed the precision-recall trade-off that governs every binary classification decision in a business context.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "26ba32a757298f23d69e1703140f6e91",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Readiness check:\n  \u2713 `evaluate_threshold` \u2014 defined with parameters ['model', 'X_test', 'y_test', 'threshold']\n  \u2713 `plot_feature_importance` \u2014 defined with parameters ['model', 'feature_names']\n  \u2713 `stability_comparison` \u2014 defined with parameters ['df', 'feature_cols', 'target_col', 'seeds']\n  \u2713 `train_logistic_binary` \u2014 defined with parameters ['df', 'feature_cols']\n  \u2713 `train_random_forest` \u2014 defined with parameters ['df', 'feature_cols', 'target_col', 'n_estimators', 'max_depth', 'random_state']\n\nAll required functions are present and ready. You can submit.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    }
+  ]
+}
