@@ -1,0 +1,420 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='Hbol-0' random-id='81fe07d7-ccd1-971f-6651-2b44cdd56429'><marimo-anywidget data-initial-value='{&quot;model_id&quot;:&quot;db0a0d0f45024391860d578cf3925cc2&quot;}' data-label='null' data-model-id='&quot;db0a0d0f45024391860d578cf3925cc2&quot;'></marimo-anywidget></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "47c713eb43c2350f61c4c1a832fb2659",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"image-classification-with-random-forests\">Image Classification with Random Forests</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "5dd7651a36dfa03b7c37c4677c7a7ff8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Paper records lock away historical value; automated ingestion pipelines unlock it. To transition from manual filing cabinets to an integrated digital archive, the Ministry of Agriculture requires an engine capable of parsing physical survey data. In this project, you construct a scalable document digitization component by training a <code>RandomForestClassifier</code> on the Maji Ndogo Digit Calibration Bank \u2014 a purpose-built digit benchmark assembled by the ministry's digitisation pilot team. You will configure parametric subset extraction, normalize raw pixel intensity matrices to uniform numerical feature scales, and deploy multi-class confusion evaluation metrics to target classification bottlenecks. This establishes the structural pattern-recognition framework necessary to safely ingest legacy regional records prior to unlocking high-stakes national field databases.</span>\n<hr /></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "9b0b65efceb32f3dcc86013011d36380",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>This challenge is not graded.</strong> It is here to build your footing before the graded work begins.</span>\n<h3 id=\"instructions\">Instructions</h3>\n<ul>\n<li>Do not add or remove cells in this notebook.</li>\n<li>Answer the questions according to the specifications provided.</li>\n<li>Use the provided <strong>Expected output</strong> blocks and test cells to verify your work before continuing.</li>\n<li>Use the tools introduced in this course: pandas, NumPy, scikit-learn, TensorFlow/Keras, Matplotlib, and Seaborn \u2014 for advanced classification (SVMs, KNN, ensembles, neural networks), hyperparameter tuning, and model selection.</li>\n<li>The use of StackOverflow, Google, Generative AI tools, and any other online resources is permitted. Use AI to help you understand \u2014 not to shortcut the thinking. <a href=\"https://drive.google.com/file/d/1atFOPUQRLz5slb4Q1ASXh8QQfKyXVqrw/preview\" rel=\"noopener noreferrer\" target=\"_blank\">Read the honor code here</a>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "34ec41a526717cb8ca8b7936838811bf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The Ministry of Agriculture's Maji Ndogo programme holds a critical problem: decades of farm survey records exist only on paper. Thousands of handwritten field IDs, yield measurements, and crop notes are locked away in filing cabinets across the country, unable to feed into the national agricultural database.</span>\n<span class=\"paragraph\">Before the ministry can trust us with the national farm survey database \u2014 which we will work with in Module 3 \u2014 they need us to prove something first: that we can build a reliable automated system for reading digits scanned off paper forms. This is the foundation of any digitisation pipeline. If we can accurately classify digits, the ministry can begin scanning and automatically ingesting decades of archived paper surveys.</span>\n<span class=\"paragraph\">Your assignment this module is to build a <strong>Random Forest image classifier</strong> capable of recognising digits. Rather than risk real, irreplaceable field archives on an unproven pipeline, the digitisation pilot team built a calibration set first: the <strong>Maji Ndogo Digit Calibration Bank</strong> \u2014 35,000 digit images rendered from the actual typefaces used on the ministry's historical paper forms, each one distorted with the rotation, skew, and scan noise you'd expect from decades-old documents run through a low-cost scanner. It is deliberately messy, for the same reason a pilot's flight simulator is deliberately turbulent: if the model can handle this, it can handle the real archive. The model you build here is the same type of component that would sit at the front of a real document digitisation system.</span>\n<span class=\"paragraph\">By the end of this project, the ministry will have confidence in your classification skills, and you will have earned access to the full agricultural data in Module 3.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "a6be058f824ebc82314c0ce37f07c007",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"imports\">Imports</h2>\n<span class=\"paragraph\">Let's load the libraries we need.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c68909a4b455994e0ad1d3943f5c2b12",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "2cade7b4099755c3d3351003360e159a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"the-dataset\">The Dataset</h2>\n<span class=\"paragraph\">We are using the <strong>Maji Ndogo Digit Calibration Bank</strong> \u2014 a purpose-built collection of digit images (0\u20139) assembled specifically to stress-test this pipeline before it ever touches a real archive. It requires little to no preprocessing, making it the ideal starting point for building our digitisation component.</span>\n<span class=\"paragraph\">The four files are provided alongside this notebook \u2014 no download required. The cell below simply confirms they're present in your working directory.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "627ab7ab1d304898956d5ac09a577f3f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "All four Digit Calibration Bank files are present.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "5466226e39fe135f8d0fc20dc735dfc2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The two helper functions below will extract the data for you. <strong>Do not change this code.</strong></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "09691acdce169e866e0c600a716df8e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "8f49622e4656c2275a264eefbe96d079",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-1-extracting-the-data\">Challenge 1: Extracting the Data</h2>\n<span class=\"paragraph\">The Digit Calibration Bank ships as four separate gzip files \u2014 two for training and two for testing, one for images and one for labels in each pair. Before we can train anything, we need to unpack them into numpy arrays and normalise the pixel values so every feature lives on the same scale. This is the data ingestion step: the moment the raw bytes on disk become the matrices our model will learn from.</span>\n<span class=\"paragraph\">Sanaa needs this pipeline to be parameterised. The full training bank has 30,000 images and training on all of them takes time. During development we use a smaller subset; once we are confident the model works, we scale up. Your function must accept the subset size as an argument so we can swap it out without rewriting any code.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_data</code> that uses the helper functions above to extract a specified number of images and their labels from the gzip files.</span>\n<span class=\"paragraph\"><strong>Function specifications:</strong></span>\n<ul>\n<li>Takes two integers as input: <code>num_train_images</code> and <code>num_test_images</code>.</li>\n<li>Returns two tuples of the form <code>(X_train, y_train), (X_test, y_test)</code>.</li>\n<li>Normalises image pixel values from the range 0\u2013255 to the range 0\u20131.</li>\n<li>The images are <strong>28\u00d728 pixels</strong>.</li>\n<li>Do <strong>not</strong> shuffle the data \u2014 we keep the order fixed so all results are reproducible.</li>\n</ul>\n<blockquote>\n<span class=\"paragraph\"><strong>Note:</strong> The filenames expected by your function are:\n- <code>'train-images-idx3-ubyte.gz'</code>\n- <code>'train-labels-idx1-ubyte.gz'</code>\n- <code>'t10k-images-idx3-ubyte.gz'</code>\n- <code>'t10k-labels-idx1-ubyte.gz'</code></span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>(5000,)\n(1000,)\n(5000, 784)\n(1000, 784)\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "390a626435be438ff2d1dd076d04416b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "syntax",
+          "evalue": "line 1\n    def get_data(num_train_images, num_test_images):\n                                                    ^\nIndentationError: expected an indented block after function definition on line 1\n",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "4be833c0320da5c495f0ea1ca2c5c1b8",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "name 'get_data' is not defined",
+          "traceback": null
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;C:\\Users\\neste\\AppData\\Local\\Temp\\marimo_24556\\__marimo__cell_nWHF_.py&quot;</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">(</span><span class=\"n\">X_train</span><span class=\"p\">,</span> <span class=\"n\">y_train</span><span class=\"p\">),</span> <span class=\"p\">(</span><span class=\"n\">X_test</span><span class=\"p\">,</span> <span class=\"n\">y_test</span><span class=\"p\">)</span> <span class=\"o\">=</span> <span class=\"n\">get_data</span><span class=\"p\">(</span><span class=\"mi\">5000</span><span class=\"p\">,</span> <span class=\"mi\">1000</span><span class=\"p\">)</span>\n<span class=\"w\">                                           </span><span class=\"pm\">^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name &#39;get_data&#39; is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "a75c504c336cc9844cb6bbb8f5518476",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"plotting-the-data\">Plotting the Data</h3>\n<span class=\"paragraph\">Let's see what the data looks like. Each image is stored as a flattened 1D array of 784 values. We need to reshape it back to 28\u00d728 pixels to visualise it.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "610d273541e168673ebd08d51c09b00c",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (NameError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "896eb4babf2e54541ced494d4140facb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-2-training-the-model\">Challenge 2: Training the Model</h2>\n<span class=\"paragraph\">The data is loaded, normalised, and ready. Now we hand it to a classifier. We are using sklearn's <code>RandomForestClassifier</code> \u2014 a homogeneous ensemble that grows many decision trees on random bootstrap samples of the training data and lets them vote on the final prediction. A single decision tree is brittle; one bad split near the root and the whole tree goes wrong. The forest averages out that instability across all its trees.</span>\n<span class=\"paragraph\">This is the same ensemble architecture Sanaa wants to use on the Maji Ndogo field registry in Module 3. We are proving the method works on the calibration bank first \u2014 a clean, well-understood benchmark \u2014 before we trust it with real agricultural decisions.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>train_model</code> that:</span>\n<ul>\n<li>Takes two numpy arrays as input: <code>X_train</code> and <code>y_train</code>.</li>\n<li>Returns a fitted <code>RandomForestClassifier</code> with:<ul>\n<li><code>n_estimators = 20</code></li>\n<li><code>random_state = 42</code></li>\n</ul>\n</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">Model</span><span class=\"w\"> </span><span class=\"k\">type</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">RandomForestClassifier</span>\n<span class=\"nx\">Number</span><span class=\"w\"> </span><span class=\"nx\">of</span><span class=\"w\"> </span><span class=\"nx\">estimators</span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"mi\">20</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "154b4356ab4565adbf2b4ffbab036bef",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "syntax",
+          "evalue": "line 1\n    def train_model(X_train, y_train):\n                                      ^\nIndentationError: expected an indented block after function definition on line 1\n",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "e6ed6c1d85a7c4fc2122290b0cb1e915",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (NameError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "f057536533a69ee7f7388582efa67511",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-3-calculating-accuracy\">Challenge 3: Calculating Accuracy</h2>\n<span class=\"paragraph\">The model is trained. Before we hand anything to Sanaa, we need to know how well it performs on data it has never seen. Accuracy \u2014 the proportion of test images classified correctly \u2014 is the first number she will ask for. It gives us a single figure that anchors the conversation: is this model worth discussing further, or do we go back to the drawing board?</span>\n<span class=\"paragraph\">A note of caution that we will return to in Challenge 4: accuracy can be misleading when classes are imbalanced. For this calibration bank the ten digit classes are roughly balanced, so accuracy is a fair summary here. Keep that caveat in mind for the Maji Ndogo work ahead.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>calculate_accuracy</code> that:</span>\n<ul>\n<li>Takes the fitted model <code>clf</code> and two numpy arrays <code>X_test</code>, <code>y_test</code> as input.</li>\n<li>Returns a <strong>float</strong> representing the accuracy (between 0 and 1).</li>\n</ul>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-cbmbas codehilite\"><pre><span></span><code><span class=\"mf\">0.891</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "7fc6071fa56e6a045499a5155adf2a5a",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "syntax",
+          "evalue": "line 1\n    def calculate_accuracy(clf, X_test, y_test):\n                                                ^\nIndentationError: expected an indented block after function definition on line 1\n",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "9dfa72121dbade97ea9ed309629e5319",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (NameError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "4c8a040aebddb0dd4bebdcfe11c32824",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"challenge-4-classification-report\">Challenge 4: Classification Report</h2>\n<span class=\"paragraph\">Accuracy alone doesn't tell the full story. A classification report shows us <strong>precision</strong>, <strong>recall</strong>, and <strong>F1-score</strong> for each digit class \u2014 revealing exactly where the model makes Type I and Type II errors. This is critical information for the ministry: misreading a <code>1</code> as a <code>7</code> in a field ID would link a survey record to the wrong farm.</span>\n<span class=\"paragraph\">Consider what a precision error means in this context \u2014 we flag an image as a particular digit when it is actually something else. And a recall error means we fail to recognise a digit that was genuinely there. Both types of mistake introduce corruption into the digitised survey archive. Sanaa needs to see the full breakdown before she signs off on deploying this component.</span>\n<h3 id=\"task\">Task</h3>\n<span class=\"paragraph\">Write a function <code>get_class_report</code> that:</span>\n<ul>\n<li>Takes the fitted model <code>clf</code> and two numpy arrays <code>X_test</code>, <code>y_test</code> as input.</li>\n<li>Returns a classification report.</li>\n</ul>\n<blockquote>\n<span class=\"paragraph\"><strong>Hint:</strong> sklearn has a <code>classification_report</code> function.</span>\n</blockquote>\n<h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>              precision    recall  f1-score   support\n\n           0       0.90      0.98      0.94       105\n           1       0.90      0.93      0.92        89\n           2       0.93      0.94      0.94       102\n           3       0.87      0.93      0.90       103\n           4       0.89      0.98      0.93        87\n           5       0.91      0.77      0.83       107\n           6       0.89      0.78      0.83       109\n           7       0.90      0.97      0.93       102\n           8       0.79      0.86      0.82        99\n           9       0.94      0.79      0.86        97\n\n    accuracy                           0.89      1000\n   macro avg       0.89      0.89      0.89      1000\nweighted avg       0.89      0.89      0.89      1000\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "4405811f0ec5c45ad7dfa05f3a31a2dc",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "syntax",
+          "evalue": "line 1\n    def get_class_report(clf, X_test, y_test):\n                                              ^\nIndentationError: expected an indented block after function definition on line 1\n",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "aa0b0a0a17a78bd02cb9eeadbcb00e1e",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (NameError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "01b53329ea501874ae02633e9c1abb1d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"plotting-the-results\">Plotting the Results</h3>\n<span class=\"paragraph\">Let's visually inspect some predictions to confirm the model is working correctly.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "eb2f94d91751e0b6dda3c2947e973033",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"expected-output\">Expected Output</h3>\n<div class=\"language-text codehilite\"><pre><span></span><code>Predicted Label:  0\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "3d3458ac87fad09fb1ff5bb3dc28eade",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (NameError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "4cf558a6cebcb18e7dd51b8dce0c6597",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"wrapping-up\">Wrapping up</h2>\n<span class=\"paragraph\">89.1% accuracy is a strong result for a Random Forest with only 20 trees and 5,000 training images. The ministry is satisfied.</span>\n<span class=\"paragraph\">But notice something from the classification report: digits <code>5</code>, <code>6</code>, and <code>8</code> have the lowest F1-scores. These are the digits most distorted by the rotation and shear jitter baked into the calibration bank \u2014 a reasonable stand-in for the skewed, faded strokes a real decades-old paper form would produce.</span>\n<span class=\"paragraph\"><strong>Try this:</strong> Go back and change <code>get_data(5000, 1000)</code> to use more training images. How does accuracy change as you increase from 5,000 to 10,000 to 30,000? This exploration mirrors exactly the kind of model experimentation we will perform in Module 3 when we compare classifiers on the Maji Ndogo farm data.</span>\n<span class=\"paragraph\">The digitisation pipeline component is built. In Module 2, we will prove our ability to classify complex chemical signatures before the ministry grants us full access to the agricultural database.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "c01c7e08602acd0f6b71fedab8666cc4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Readiness check:\n  \u274c `calculate_accuracy` \u2014 not defined yet\n  \u274c `get_class_report` \u2014 not defined yet\n  \u274c `get_data` \u2014 not defined yet\n  \u274c `train_model` \u2014 not defined yet\n\nIt looks like none of the required functions are defined yet.\nClick 'Run all cells' (the \u25b6\u25b6 button at the top of the page),\nor run each function-defining cell individually first.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    }
+  ]
+}
